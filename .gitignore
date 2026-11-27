@@ -1,0 +1,18 @@
+
+# Python 虛擬環境
+.venv/
+
+# 環境變數（包含 JWT 和 Neon 資料庫密碼）
+.env
+
+# Python 暫存檔
+__pycache__/
+*.pyc
+
+# SQLite 資料庫與備份
+*.db
+*.db-wal
+*.db-shm
+
+# VS Code 個人設定
+.vscode/

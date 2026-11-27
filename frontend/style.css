@@ -1,0 +1,504 @@
+
+/* ===== 1. 全站基本設定 ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #f3f5fa;
+    color: #222638;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+}
+
+/* ===== 2. 標題 ===== */
+
+h1 {
+    color: #4f46e5;
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #687084;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #e1e5ee;
+    margin: 30px 0;
+}
+
+/* ===== 3. 內容區塊 ===== */
+
+section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(20, 30, 60, 0.06);
+}
+
+/* ===== 4. 表單 ===== */
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input[type="text"],
+select {
+    padding: 11px 14px;
+    border: 1px solid #d5dbea;
+    border-radius: 8px;
+    background-color: white;
+    color: #222638;
+    font-size: 14px;
+}
+
+input[type="text"]:focus,
+select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+input[type="checkbox"] {
+    accent-color: #4f46e5;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+/* ===== 5. 按鈕 ===== */
+
+button {
+    padding: 11px 20px;
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #3730a3;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ===== 6. 搜尋區 ===== */
+
+#search-title {
+    width: min(100%, 320px);
+}
+
+#rating-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* ===== 7. 收藏清單 ===== */
+
+#collection-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+/* 之後 JavaScript 會建立 .collection-card */
+
+.collection-card {
+    padding: 20px;
+    background-color: #fafbff;
+    border: 1px solid #e4e8f2;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.collection-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 30, 60, 0.1);
+}
+
+.collection-card h3 {
+    margin-top: 0;
+    color: #222638;
+}
+
+.collection-category {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: #e0e7ff;
+    color: #4338ca;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.collection-rating {
+    color: #d97706;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* ===== 8. 手機版 ===== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #collection-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.collection-card button {
+    margin-top: 10px;
+    margin-right: 8px;
+}
+
+.delete-button {
+    background-color: #dc2626;
+}
+
+.delete-button:hover {
+    background-color: #b91c1c;
+}
+
+
+/* ===== 編輯表單 ===== */
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.edit-form label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.edit-form input,
+.edit-form select {
+    width: 100%;
+}
+
+.edit-form button {
+    width: 100%;
+    margin: 0;
+}
+
+.edit-form .cancel-button {
+    background-color: #64748b;
+}
+
+.edit-form .cancel-button:hover {
+    background-color: #475569;
+}
+
+.edit-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+
+/* ===== 收藏數量 ===== */
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.collection-header h2 {
+    margin: 0;
+}
+
+#result-count {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ===== 操作提示 ===== */
+
+#status-message {
+    margin: 0;
+}
+
+#status-message:empty {
+    display: none;
+}
+
+#status-message.success {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+#status-message.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+
+/* ===== 收藏統計儀表板 ===== */
+
+.dashboard {
+    margin-top: 25px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    background-color: #f3f5ff;
+    border: 1px solid #e0e7ff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    font-weight: 700;
+    color: #4f46e5;
+    line-height: 1.2;
+}
+
+/* 平板 */
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 手機 */
+@media (max-width: 400px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ===== 會員登入與註冊 ===== */
+
+#auth-section {
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+#login-form,
+#register-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+#login-form h3,
+#register-form h3 {
+    margin: 0 0 5px;
+}
+
+#auth-section input {
+    width: 100%;
+}
+
+#auth-message {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+#auth-message:empty {
+    display: none;
+}
+
+/* 登入後的會員資訊 */
+
+.member-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#welcome-message {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+#logout-button {
+    background-color: #64748b;
+}
+
+#logout-button:hover {
+    background-color: #475569;
+}
+
+/* 確保 HTML hidden 屬性不被 CSS 覆蓋 */
+
+[hidden] {
+    display: none !important;
+}
+
+
+
+/* ===== 密碼顯示 / 隱藏 ===== */
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 55px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    background: transparent;
+    color: #64748b;
+
+    border: none;
+    padding: 8px 10px;
+    margin: 0;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.password-toggle:active {
+    transform: translateY(-50%);
+}
+
+.collection-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.collection-header h2 {
+    margin-right: auto;
+}
+
+
+/* ==================================================
+   Lesson 32：收藏分頁控制
+   ================================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 24px;
+    padding: 16px 0;
+}
+
+.pagination button {
+    padding: 10px 18px;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#page-info {
+    font-size: 15px;
+    font-weight: 600;
+}

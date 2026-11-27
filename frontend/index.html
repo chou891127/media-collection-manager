@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Collection Manager</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <h1>Media Collection Manager</h1>
+    <p>我的動漫、電影與遊戲收藏管理系統</p>
+
+
+    <!-- ===== 會員登入與註冊 ===== -->
+    <section id="auth-section">
+
+        <h2>會員中心</h2>
+
+        <!-- 登入表單 -->
+        <form id="login-form">
+            <h3>會員登入</h3>
+
+            <input
+                type="text"
+                id="login-username"
+                placeholder="帳號"
+                autocomplete="username"
+                required
+            >
+
+            
+            <div class="password-field">
+
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="密碼"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    data-target="login-password"
+                    aria-label="顯示密碼"
+                    aria-pressed="false"
+                >
+                    👁
+                </button>
+
+            </div>
+
+
+            <button type="submit">登入</button>
+        </form>
+
+        <hr>
+
+        <!-- 註冊表單 -->
+        <form id="register-form">
+            <h3>註冊新帳號</h3>
+
+            <input
+                type="text"
+                id="register-username"
+                placeholder="帳號（2～30 字元）"
+                autocomplete="username"
+                minlength="2"
+                maxlength="30"
+                required
+            >
+
+            
+            <div class="password-field">
+
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="密碼（至少 8 字元）"
+                    autocomplete="new-password"
+                    minlength="8"
+                    maxlength="128"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    data-target="register-password"
+                    aria-label="顯示密碼"
+                    aria-pressed="false"
+                >
+                    👁
+                </button>
+
+            </div>
+
+
+            <button type="submit">建立帳號</button>
+        </form>
+
+        <p id="auth-message" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <!-- 登入後才顯示 -->
+    <main id="member-content" hidden>
+
+        <div class="member-header">
+            <p id="welcome-message"></p>
+            <button type="button" id="logout-button">登出</button>
+        </div>
+
+
+        <!-- ===== 收藏統計 ===== -->
+        <section class="dashboard">
+
+            <h2>收藏總覽</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label">總收藏</span>
+                    <strong id="total-count">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">動漫</span>
+                    <strong id="anime-count">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">電影</span>
+                    <strong id="movie-count">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">遊戲</span>
+                    <strong id="game-count">—</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <hr>
+
+        <!-- 新增收藏 -->
+        <section>
+            <h2>新增收藏</h2>
+
+            <form id="add-form">
+
+                <label for="title">作品名稱：</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="例如：Minecraft"
+                    required
+                >
+
+                <label for="category">作品分類：</label>
+                <select id="category">
+                    <option value="anime">動漫</option>
+                    <option value="movie">電影</option>
+                    <option value="game">遊戲</option>
+                </select>
+
+                <label for="rating">作品評分：</label>
+                <select id="rating">
+                    <option value="1">1 分</option>
+                    <option value="2">2 分</option>
+                    <option value="3">3 分</option>
+                    <option value="4">4 分</option>
+                    <option value="5">5 分</option>
+                    <option value="6">6 分</option>
+                    <option value="7">7 分</option>
+                    <option value="8">8 分</option>
+                    <option value="9">9 分</option>
+                    <option value="10">10 分</option>
+                </select>
+
+                <button type="submit">新增收藏</button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- 搜尋與篩選 -->
+        <section>
+            <h2>搜尋收藏</h2>
+
+            <label for="search-title">作品名稱：</label>
+            <input
+                type="text"
+                id="search-title"
+                placeholder="搜尋作品"
+            >
+
+            <h3>作品分類</h3>
+
+            <label>
+                <input type="checkbox" name="filter-category" value="anime">
+                動漫
+            </label>
+
+            <label>
+                <input type="checkbox" name="filter-category" value="movie">
+                電影
+            </label>
+
+            <label>
+                <input type="checkbox" name="filter-category" value="game">
+                遊戲
+            </label>
+
+            <h3>作品評分</h3>
+
+            <div id="rating-filters">
+                <!-- 之後使用 JavaScript 產生 1～10 分選項 -->
+            </div>
+
+            <h3>排序方式</h3>
+
+            <select id="sort-by">
+                <option value="id">依 ID</option>
+                <option value="rating">依評分</option>
+                <option value="category">依分類</option>
+            </select>
+
+            <select id="sort-order">
+                <option value="asc">升冪</option>
+                <option value="desc">降冪</option>
+            </select>
+
+            <button type="button" id="search-button">
+                搜尋
+            </button>
+            <button type="button" id="clear-filters">
+                清除篩選
+            </button>
+
+        </section>
+
+        <hr>
+
+        <!-- 收藏清單 -->
+        
+        <section>
+            <div class="collection-header">
+                <h2>我的收藏</h2>
+
+                <!-- Lesson 31：匯出收藏按鈕 -->
+                <button type="button" id="export-csv-button">
+                     匯出我的收藏
+                </button>
+
+                <span id="result-count">
+                        找到 0 筆作品
+                </span>
+            </div>
+
+            <!-- 操作成功或失敗的提示 -->
+            <p id="status-message" role="status" aria-live="polite"></p>
+
+            <div id="collection-list">
+            <p>載入收藏中...</p>
+            </div>
+
+             <!-- Lesson 32：分頁控制 -->
+            <div class="pagination" id="pagination">
+
+                <button
+                    type="button"
+                    id="prev-page-button"
+                    disabled
+                >
+                    ← 上一頁
+                </button>
+
+                <span id="page-info">
+                    第 1 頁
+                </span>
+
+                <button
+                    type="button"
+                    id="next-page-button"
+                    disabled
+                >
+                    下一頁 →
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+    <script src="/static/script.js"></script>
+</body>
+</html>
