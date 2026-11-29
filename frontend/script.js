@@ -644,8 +644,8 @@ function displayCollections(collections) {
             `★ ${collection.rating}/10`;
 
         // 前端顯示連續編號
-        const number = document.createElement("p");
-        number.textContent = `編號：${index + 1}`;
+        //const number = document.createElement("p");
+        //number.textContent = `編號：${index + 1}`;
 
         // 編輯按鈕
         const editButton = document.createElement("button");
@@ -667,7 +667,7 @@ function displayCollections(collections) {
         card.appendChild(title);
         card.appendChild(category);
         card.appendChild(rating);
-        card.appendChild(number);
+        //card.appendChild(number);  //顯示編號(已取消)
         card.appendChild(editButton);
         card.appendChild(deleteButton);
 

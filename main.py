@@ -627,7 +627,6 @@ def export_collections_csv(
 
     # CSV 第一列：欄位名稱
     writer.writerow([
-        "ID",
         "作品名稱",
         "分類",
         "評分"
@@ -636,7 +635,6 @@ def export_collections_csv(
     # 將每筆收藏寫入 CSV
     for row in rows:
         writer.writerow([
-            row["id"],
             row["title"],
             row["category"],
             row["rating"]
