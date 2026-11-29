@@ -70,6 +70,7 @@ label {
 }
 
 input[type="text"],
+input[type="password"],
 select {
     padding: 11px 14px;
     border: 1px solid #d5dbea;
@@ -374,8 +375,36 @@ button:active {
     margin: 0 0 5px;
 }
 
-#auth-section input {
+/* 統一登入與註冊的帳號、密碼輸入框 */
+#login-username,
+#login-password,
+#register-username,
+#register-password {
     width: 100%;
+    height: 44px;
+    padding: 11px 14px;
+    border: 1px solid #d5dbea;
+    border-radius: 8px;
+    background-color: white;
+    color: #222638;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* 密碼輸入框預留眼睛按鈕的位置 */
+#login-password,
+#register-password {
+    padding-right: 55px;
+}
+
+/* 統一輸入框選取時的效果 */
+#login-username:focus,
+#login-password:focus,
+#register-username:focus,
+#register-password:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
 #auth-message {
